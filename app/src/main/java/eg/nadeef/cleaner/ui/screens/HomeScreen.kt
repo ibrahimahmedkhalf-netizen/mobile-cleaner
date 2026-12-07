@@ -6,12 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BatteryFull
-import androidx.compose.material.icons.outlined.CleaningServices
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,10 +13,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import eg.nadeef.cleaner.R
 import eg.nadeef.cleaner.domain.SizeFormat
 import eg.nadeef.cleaner.domain.slices
 import eg.nadeef.cleaner.ui.LocalT
@@ -107,7 +102,7 @@ fun HomeScreen(vm: AppViewModel, onOpen: (Screen) -> Unit, onRequestPermission: 
         )
 
         ToolCard(
-            icon = Icons.Outlined.ContentCopy,
+            iconRes = R.drawable.ic_copy,
             title = t["card_dupes"],
             subtitle = t["card_dupes_sub"],
             trailing = when {
@@ -118,14 +113,14 @@ fun HomeScreen(vm: AppViewModel, onOpen: (Screen) -> Unit, onRequestPermission: 
             onClick = { onOpen(Screen.Duplicates) }
         )
         ToolCard(
-            icon = Icons.Outlined.Folder,
+            iconRes = R.drawable.ic_folder,
             title = t["card_large"],
             subtitle = t["card_large_sub"],
             trailing = if (large.scanned) large.files.size.toString() else null,
             onClick = { onOpen(Screen.Large) }
         )
         ToolCard(
-            icon = Icons.Outlined.CleaningServices,
+            iconRes = R.drawable.ic_sparkle,
             title = t["card_junk"],
             subtitle = t["card_junk_sub"],
             trailing = if (junk.scanned) {
@@ -137,14 +132,14 @@ fun HomeScreen(vm: AppViewModel, onOpen: (Screen) -> Unit, onRequestPermission: 
             onClick = { onOpen(Screen.Junk) }
         )
         ToolCard(
-            icon = Icons.Outlined.BatteryFull,
+            iconRes = R.drawable.ic_battery,
             title = t["card_battery"],
             subtitle = t["card_battery_sub"],
             trailing = battery?.let { "${it.levelPercent}%" },
             onClick = { onOpen(Screen.Battery) }
         )
         ToolCard(
-            icon = Icons.Outlined.HelpOutline,
+            iconRes = R.drawable.ic_info,
             title = t["card_why"],
             subtitle = t["card_why_sub"],
             trailing = null,
@@ -165,7 +160,7 @@ fun HomeScreen(vm: AppViewModel, onOpen: (Screen) -> Unit, onRequestPermission: 
 
 @Composable
 private fun ToolCard(
-    icon: ImageVector,
+    iconRes: Int,
     title: String,
     subtitle: String,
     trailing: String?,
@@ -194,7 +189,7 @@ private fun ToolCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = icon,
+                    painter = painterResource(iconRes),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer
                 )

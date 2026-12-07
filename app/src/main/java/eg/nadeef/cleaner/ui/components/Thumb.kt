@@ -8,11 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -26,20 +21,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import eg.nadeef.cleaner.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-fun iconFor(mime: String?): ImageVector = when {
-    mime == null -> Icons.Outlined.Description
-    mime.startsWith("image") -> Icons.Outlined.Image
-    mime.startsWith("video") -> Icons.Outlined.Movie
-    mime.startsWith("audio") -> Icons.Outlined.MusicNote
-    else -> Icons.Outlined.Description
+fun iconFor(mime: String?): Int = when {
+    mime == null -> R.drawable.ic_doc
+    mime.startsWith("image") -> R.drawable.ic_image
+    mime.startsWith("video") -> R.drawable.ic_movie
+    mime.startsWith("audio") -> R.drawable.ic_music
+    else -> R.drawable.ic_doc
 }
 
 /** Thumbnail straight from MediaStore; falls back to a type icon. */
@@ -73,7 +69,7 @@ fun Thumb(uriString: String, mime: String?, size: Dp = 52.dp) {
             )
         } else {
             Icon(
-                imageVector = iconFor(mime),
+                painter = painterResource(iconFor(mime)),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(22.dp)
